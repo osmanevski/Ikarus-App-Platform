@@ -1,0 +1,187 @@
+#!/opt/defter/venv/bin/python
+"""Fotoğraf konumlarının sürekli denetimi (Osman, 23 Kas 2026: "fotoğraf konum doğrulamasını
+sürekli yapalım").
+
+Telefon Fotoğraflar kitaplığındaki çekimlerin saatini ve konumunu `photo` noktası olarak
+gönderir. Bu iş saatte bir:
+
+1. Son çalışmadan beri gelen fotoğraf noktalarının günlerini Defter'e yeniden türetir
+   (`GET /v1/days/<gün>`: duraklar ve yeni yerler oluşur, önbellek tazelenir).
+2. O günlerde çizelgeden ayıklanan fotoğraf gruplarını (kendi konumla çelişen: başkasının
+   gönderdiği fotoğraf) bildirim yapar; Osman "evet, benim değil" ya da "kural yanıldı" der.
+   Aynı grup bir kez bildirilir.
+3. Fotoğrafların kendi verimizden (Google, telefon) çıkan duraklarla uyumunu sayar; uyumun düşük
+   olduğu gün (Google'ın ziyareti veri boşluğunu doldurmuş) yalnız sayılır, bildirilmez: çizelgede
+   ziyaret bölme kuralı (timeline._split_visits_by_photos) onu zaten düzeltir.
+4. 2 günden eski adsız yer kalırsa sayısını bildirir (telefon yalnız açılan günü adlandırır).
+
+Salt-okunur veritabanı bağlantısı; yazma yalnız Defter API'si (yeniden türetme) ve bildirim.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+import subprocess
+import sys
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, "/opt/defter/server")
+from defter import timeline as tl  # noqa: E402
+
+DB = Path("/var/lib/defter/data/defter.sqlite3")
+ENV = Path("/etc/defter/defter.env")
+STATE = Path("/var/lib/defter-foto-denetim/durum.json")
+DEFTER_URL = "http://127.0.0.1:8795"
+UYUM_M = 250.0
+UYUM_MIN_KARE = 5
+UYUM_ESIK = 0.5
+
+
+def token() -> str:
+    for line in ENV.read_text().splitlines():
+        k, _, v = line.partition("=")
+        if k.strip() == "DEFTER_TOKEN":
+            return v.strip().strip('"').strip("'")
+    raise SystemExit("defter-foto-denetim: DEFTER_TOKEN yok")
+
+
+KURU = "--kuru" in sys.argv   # bildirim göndermez, durum yazmaz; ne yapacağını basar
+
+
+def bildir(anahtar: str, baslik: str, metin: str, seviye: str = "uyari", durum: str = "acik") -> None:
+    if KURU:
+        print(f"  [bildirim] {anahtar} | {baslik} | {metin[:140]}")
+        return
+    subprocess.run(["/usr/local/bin/defter-bildir", "gonder", "--anahtar", anahtar, "--kaynak", "foto-konum",
+                    "--tur", "sistem", "--durum", durum, "--seviye", seviye, "--baslik", baslik,
+                    "--metin", metin], check=False, timeout=30)
+
+
+def nokta(r) -> tl.Point:
+    return tl.Point(id=r["id"], ts=datetime.fromisoformat(r["ts"]), lat=r["lat"], lon=r["lon"],
+                    acc=r["acc"], source=r["source"], speed=r["speed"])
+
+
+def gun_noktalari(c: sqlite3.Connection, gun: date) -> list[tl.Point]:
+    d0, d1 = tl.day_bounds(gun)
+    lo = (d0 - tl.WINDOW_MARGIN).strftime("%Y-%m-%dT%H:%M:%S")
+    hi = (d1 + tl.WINDOW_MARGIN).strftime("%Y-%m-%dT%H:%M:%S")
+    return [nokta(r) for r in c.execute("SELECT * FROM points WHERE ts BETWEEN ? AND ? ORDER BY ts", (lo, hi))]
+
+
+def ayiklananlar(pts: list[tl.Point], gun: date) -> list[list[tl.Point]]:
+    """Günün çizelgeye alınmayan fotoğrafları, yer ve zamana göre gruplu (hassasiyeti kötü olanlar hariç)."""
+    d0, d1 = tl.day_bounds(gun)
+    kalan = {p.id for p in tl.usable(pts)}
+    gidenler = [p for p in sorted(pts, key=lambda p: (p.ts, p.id))
+                if p.source == "photo" and d0 <= p.ts < d1 and p.id not in kalan
+                and (p.acc is None or p.acc <= tl.MAX_ACC_M) and not tl.is_fake(p.lat, p.lon)]
+    gruplar: list[list[tl.Point]] = []
+    for p in gidenler:
+        g = gruplar[-1] if gruplar else None
+        if g and (p.ts - g[-1].ts) <= timedelta(hours=3) and tl.haversine_m(p.lat, p.lon, g[0].lat, g[0].lon) < 20_000:
+            g.append(p)
+        else:
+            gruplar.append([p])
+    return gruplar
+
+
+def uyum(pts: list[tl.Point], gun: date) -> tuple[int, int]:
+    """(uyan, bakılan): kendi verimizden çıkan bir durağın süresine düşen fotoğraflardan kaçı 250 m içinde."""
+    d0, d1 = tl.day_bounds(gun)
+    kendi = [p for p in pts if p.source != "photo"]
+    duraklar = tl.detect_stays(kendi) if kendi else []
+    kalan = {p.id for p in tl.usable(pts)}
+    uyan = bakilan = 0
+    for p in pts:
+        if p.source != "photo" or p.id not in kalan or not (d0 <= p.ts < d1):
+            continue
+        s = next((s for s in duraklar if s.start <= p.ts <= s.end), None)
+        if s is None:
+            continue
+        bakilan += 1
+        if tl.haversine_m(s.lat, s.lon, p.lat, p.lon) <= UYUM_M:
+            uyan += 1
+    return uyan, bakilan
+
+
+def yer_adi(c: sqlite3.Connection, lat: float, lon: float) -> str:
+    """En yakın adlı yer (5 km içinde) — bildirimde 'nerede' demek için."""
+    best = None
+    for r in c.execute("SELECT name, lat, lon FROM places WHERE name IS NOT NULL"):
+        m = tl.haversine_m(lat, lon, r["lat"], r["lon"])
+        if m < 5000 and (best is None or m < best[0]):
+            best = (m, r["name"])
+    return best[1] if best else f"{lat:.3f}, {lon:.3f}"
+
+
+def main() -> int:
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    durum = json.loads(STATE.read_text()) if STATE.exists() else {}
+    bildirilen = set(durum.get("bildirilen", []))
+    simdi = datetime.now(timezone.utc)
+    # İlk çalıştırma son 2 günü, sonrakiler son çalışmadan bu yana gelenleri denetler.
+    son = durum.get("son") or (simdi - timedelta(days=2)).isoformat()
+
+    c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    c.row_factory = sqlite3.Row
+    yeni = [datetime.fromisoformat(r[0]) for r in c.execute(
+        "SELECT ts FROM points WHERE source='photo' AND received_at > ?", (son,))]
+    gunler = sorted({tl.day_of(t) for t in yeni})
+
+    tok = token()
+    tazelenen = 0
+    for g in gunler:
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"{DEFTER_URL}/v1/days/{g.isoformat()}",
+                                                          headers={"Authorization": f"Bearer {tok}"}), timeout=60).read()
+            tazelenen += 1
+        except OSError as e:
+            print(f"defter-foto-denetim: {g} türetilemedi: {e}", file=sys.stderr)
+
+    ayiklanan = dusuk = 0
+    for g in gunler:
+        pts = gun_noktalari(c, g)
+        for grup in ayiklananlar(pts, g):
+            ayiklanan += len(grup)
+            anahtar = f"foto-konum:{grup[0].id[:16]}"
+            if anahtar in bildirilen:
+                continue
+            ilk = grup[0].ts.astimezone(tl.TZ)
+            bildir(anahtar, "Fotoğraf konumu çizelgeye alınmadı",
+                   f"{ilk:%d.%m.%Y %H:%M}, {yer_adi(c, grup[0].lat, grup[0].lon)}, {len(grup)} kare. "
+                   "O saatteki konumunla çelişiyor; gönderilmiş ya da kaydedilmiş bir fotoğraf olabilir. "
+                   "Senin çektiğin bir kareyse kural yanılıyor, söyle.", seviye="bilgi")
+            bildirilen.add(anahtar)
+        u, b = uyum(pts, g)
+        if b >= UYUM_MIN_KARE and u / b < UYUM_ESIK:
+            dusuk += 1   # Google ziyareti fotoğraflarla çelişiyor; ziyaret bölme kuralı çizelgede düzeltir
+
+    eski = (simdi - timedelta(days=2)).isoformat()
+    adsiz = c.execute("SELECT COUNT(*) FROM places WHERE name IS NULL AND created_at < ?", (eski,)).fetchone()[0]
+    anahtar = "foto-konum:adsiz-yer"
+    if adsiz:
+        bildir(anahtar, f"{adsiz} adsız yer", "Fotoğraflardan açılan duraklardan bazıları adsız kaldı. "
+               "Telefon yalnız açılan günü adlandırır; Mac'te yer-adlandir ile toplu ad verilebilir.")
+        bildirilen.add(anahtar)
+    elif anahtar in bildirilen:
+        bildir(anahtar, "Adsız yer kalmadı", "Bütün yerlerin adı var.", durum="cozuldu")
+        bildirilen.discard(anahtar)
+
+    if KURU:
+        print(f"defter-foto-denetim (kuru): {len(yeni)} yeni çekim, {len(gunler)} gün, ayıklanan {ayiklanan}, "
+              f"Google ile çelişen gün {dusuk}, adsız yer {adsiz}")
+        return 0
+    durum.update({"son": simdi.isoformat(), "bildirilen": sorted(bildirilen)[-5000:]})
+    tmp = STATE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(durum, ensure_ascii=False))
+    tmp.replace(STATE)
+    print(f"defter-foto-denetim: {len(yeni)} yeni çekim, {len(gunler)} gün, tazelenen {tazelenen}, "
+          f"ayıklanan {ayiklanan}, Google ile çelişen gün {dusuk}, adsız yer {adsiz}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

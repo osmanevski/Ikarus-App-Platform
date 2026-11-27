@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""defter-bildir — bildirim üreticilerinin İkarus'a yazdığı tek komut (sözleşme: docs/Bildirim-Sozlesmesi.md).
+
+  defter-bildir gonder --anahtar saglik:swap --kaynak saglik-kontrolu --tur sistem --durum acik \
+      --seviye uyari --baslik "Swap %94 dolu" [--yapilacak …] [--metin …] [--baglanti https://…] \
+      [--eylem tamam=Tamam --eylem kullaniyorum=Kullanıyorum] [--zaman ISO]
+  defter-bildir gonder --json - < olay.json
+  defter-bildir eylemler --kaynak mail-uyari [--sonra ISO]     # Osman'ın uygulamadaki eylemleri, satır başına JSON
+
+Ayar: DEFTER_URL ve DEFTER_BILDIRIM_TOKEN ortamdan ya da /etc/defter-bildir/istemci.env,
+~/.config/defter/bildirim.env dosyasından. Hata olursa çıkış 1; Telegram gönderimini durdurmaz.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import ssl
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ENV_FILES = [Path("/etc/defter-bildir/istemci.env"), Path.home() / ".config/defter/bildirim.env"]
+
+
+def ayar() -> tuple[str, str]:
+    env = {}
+    for p in ENV_FILES:
+        try:
+            for line in p.read_text().splitlines():
+                k, sep, v = line.strip().partition("=")
+                if sep and not k.startswith("#"):
+                    env[k.strip()] = v.strip().strip('"').strip("'")
+        except OSError:
+            continue
+    env.update({k: v for k, v in os.environ.items() if k in ("DEFTER_URL", "DEFTER_BILDIRIM_TOKEN")})
+    url, tok = env.get("DEFTER_URL", "http://127.0.0.1:8795").rstrip("/"), env.get("DEFTER_BILDIRIM_TOKEN", "")
+    if not tok:
+        raise SystemExit("defter-bildir: DEFTER_BILDIRIM_TOKEN yok")
+    return url, tok
+
+
+def tls() -> ssl.SSLContext:
+    # python.org Python'u macOS'ta sistem sertifikalarını görmez; sistemin paketini ekle.
+    ctx = ssl.create_default_context()
+    if sys.platform == "darwin" and Path("/etc/ssl/cert.pem").exists():
+        ctx.load_verify_locations("/etc/ssl/cert.pem")
+    return ctx
+
+
+def istek(method: str, path: str, body: dict | None = None) -> dict:
+    url, tok = ayar()
+    data = json.dumps(body, ensure_ascii=False).encode() if body is not None else None
+    req = urllib.request.Request(url + path, data=data, method=method, headers={
+        "Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=15, context=tls()) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"defter-bildir: HTTP {e.code} {e.read()[:300].decode(errors='replace')}")
+    except (urllib.error.URLError, TimeoutError) as e:
+        raise SystemExit(f"defter-bildir: ulaşılamadı ({e})")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog="defter-bildir")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    g = sub.add_parser("gonder")
+    g.add_argument("--json", help="JSON dosyası ya da - (stdin)")
+    for f in ("anahtar", "kaynak", "tur", "durum", "seviye", "baslik", "yapilacak", "metin", "baglanti", "zaman"):
+        g.add_argument(f"--{f}")
+    g.add_argument("--eylem", action="append", default=[], help="id=Etiket")
+    e = sub.add_parser("eylemler")
+    e.add_argument("--kaynak", required=True)
+    e.add_argument("--sonra")
+    a = ap.parse_args()
+
+    if a.cmd == "gonder":
+        if a.json:
+            body = json.load(sys.stdin if a.json == "-" else open(a.json, encoding="utf-8"))
+        else:
+            body = {k: getattr(a, k) for k in ("anahtar", "kaynak", "tur", "durum", "seviye", "baslik",
+                                               "yapilacak", "metin", "baglanti", "zaman") if getattr(a, k)}
+            if a.metin:
+                body["metin"] = a.metin.replace("\\n", "\n")
+            if a.eylem:
+                body["eylemler"] = [dict(zip(("id", "etiket"), x.split("=", 1))) for x in a.eylem]
+        r = istek("POST", "/v1/bildirimler", body)
+        print(json.dumps({"anahtar": r.get("anahtar"), "durum": r.get("durum"), "sayac": r.get("sayac")}, ensure_ascii=False))
+        return 0
+    q = {"kaynak": a.kaynak} | ({"sonra": a.sonra} if a.sonra else {})
+    for x in istek("GET", "/v1/bildirimler/eylemler?" + urllib.parse.urlencode(q))["eylemler"]:
+        print(json.dumps(x, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

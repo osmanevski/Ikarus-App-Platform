@@ -1,0 +1,847 @@
+{
+ "_note": "Demo kip, API.md v1.1 (Notlarım). Yapı gerçek Notion aynasıyla aynı, içerik nötr örnek. ref, subtitle, facets ve sayılar DemoAPI'de sözleşme kuralıyla hesaplanır. {D-n} gün yer tutucularıdır.",
+ "mirror_exported": "2026-11-18T07:25:54+00:00",
+ "continue": [
+  {
+   "title": "Ulysses",
+   "collection": "kitaplar"
+  }
+ ],
+ "collections": [
+  {
+   "key": "kisisel",
+   "label": "Kişisel",
+   "icon": "person.text.rectangle",
+   "kind": "pages",
+   "intro": null,
+   "items": [
+    {
+     "title": "Örnek not",
+     "parent_path": [
+      "Kişisel"
+     ],
+     "body_md": "Bu, demo kipte gösterilen nötr bir örnek nottur.\n\n## Bölüm başlığı\n\n- Birinci madde\n- İkinci madde\n  - İç içe madde\n\n> Kısa bir alıntı satırı."
+    },
+    {
+     "title": "🗓️ Haftalık plan",
+     "parent_path": [
+      "Kişisel",
+      "Planlar"
+     ],
+     "body_md": "## Bu hafta\n\n- [x] Örnek görev tamamlandı\n- [ ] Örnek görev bekliyor\n\n## Sonraki hafta\n\n1. Birinci adım\n2. İkinci adım"
+    }
+   ],
+   "emoji": "📓",
+   "color": "gray"
+  },
+  {
+   "key": "kitaplar",
+   "label": "Kitaplar",
+   "icon": "books.vertical",
+   "kind": "table",
+   "columns": [
+    "Kitaplar",
+    "Yazar",
+    "Tür",
+    "Durum",
+    "Dil",
+    "Sayfa Sayısı",
+    "Tarihler"
+   ],
+   "items": [
+    {
+     "title": "Ulysses",
+     "fields": {
+      "Yazar": "James Joyce",
+      "Tür": "Roman",
+      "Durum": "Okunuyor",
+      "Dil": "Türkçe",
+      "Sayfa Sayısı": "1064",
+      "Tarihler": "{D-12}",
+      "Bitiş": "{D18}"
+     }
+    },
+    {
+     "title": "Tutunamayanlar",
+     "fields": {
+      "Yazar": "Oğuz Atay",
+      "Tür": "Roman",
+      "Durum": "Okundu",
+      "Dil": "Türkçe",
+      "Sayfa Sayısı": "724",
+      "Tarihler": "{D-70}",
+      "Bitiş": "{D-41}"
+     }
+    },
+    {
+     "title": "Suç ve Ceza",
+     "fields": {
+      "Yazar": "Fyodor Dostoyevski",
+      "Tür": "Roman",
+      "Durum": "Okundu",
+      "Dil": "Türkçe",
+      "Tarihler": "{D-110}",
+      "Bitiş": "{D-84}"
+     }
+    },
+    {
+     "title": "Kürk Mantolu Madonna",
+     "fields": {
+      "Yazar": "Sabahattin Ali",
+      "Tür": "Roman",
+      "Durum": "Planlandı",
+      "Dil": "Türkçe",
+      "Sayfa Sayısı": "160",
+      "Tarihler": "{D20}",
+      "Bitiş": "{D27}"
+     }
+    },
+    {
+     "title": "Meditations",
+     "fields": {
+      "Yazar": "Marcus Aurelius",
+      "Tür": "Felsefe",
+      "Durum": "Planlandı",
+      "Dil": "İngilizce",
+      "Tarihler": "{D30}",
+      "Bitiş": "{D44}"
+     }
+    },
+    {
+     "title": "İnce Memed",
+     "fields": {
+      "Yazar": "Yaşar Kemal",
+      "Tür": "Roman",
+      "Durum": "Planlandı",
+      "Dil": "Türkçe"
+     }
+    },
+    {
+     "title": "Simyacı",
+     "fields": {
+      "Yazar": "Paulo Coelho",
+      "Tür": "Roman",
+      "Durum": "Planlandı",
+      "Dil": "Türkçe",
+      "Sayfa Sayısı": "188",
+      "Tarihler": "{D-36}",
+      "Bitiş": "{D-31}"
+     }
+    }
+   ],
+   "emoji": "📚",
+   "color": "blue",
+   "cover": "demo-kitaplar",
+   "schema": [
+    {
+     "key": "yazar",
+     "label": "Yazar",
+     "type": "text",
+     "options": [
+      "James Joyce",
+      "Oğuz Atay",
+      "Fyodor Dostoyevski",
+      "Sabahattin Ali",
+      "Marcus Aurelius",
+      "Yaşar Kemal",
+      "Paulo Coelho"
+     ],
+     "column": true,
+     "colors": {
+      "James Joyce": "gray",
+      "Oğuz Atay": "green",
+      "Fyodor Dostoyevski": "gray",
+      "Sabahattin Ali": "orange",
+      "Marcus Aurelius": "orange",
+      "Yaşar Kemal": "pink",
+      "Paulo Coelho": "brown"
+     }
+    },
+    {
+     "key": "tur",
+     "label": "Tür",
+     "type": "select",
+     "options": [
+      "Roman",
+      "Öykü",
+      "Deneme",
+      "Felsefe",
+      "Tarih"
+     ],
+     "column": true,
+     "colors": {
+      "Roman": "blue",
+      "Öykü": "green",
+      "Deneme": "yellow",
+      "Felsefe": "purple",
+      "Tarih": "orange"
+     }
+    },
+    {
+     "key": "durum",
+     "label": "Durum",
+     "type": "select",
+     "options": [
+      "Beklemede",
+      "Planlandı",
+      "Okunuyor",
+      "Okundu"
+     ],
+     "column": true,
+     "colors": {
+      "Beklemede": "blue",
+      "Planlandı": "default",
+      "Okunuyor": "red",
+      "Okundu": "purple"
+     }
+    },
+    {
+     "key": "dil",
+     "label": "Dil",
+     "type": "select",
+     "options": [
+      "Türkçe",
+      "İngilizce",
+      "Fransızca",
+      "Rusça"
+     ],
+     "column": true,
+     "colors": {
+      "Türkçe": "orange",
+      "İngilizce": "default",
+      "Fransızca": "blue",
+      "Rusça": "red"
+     }
+    },
+    {
+     "key": "sayfa",
+     "label": "Sayfa Sayısı",
+     "type": "number",
+     "options": [],
+     "column": true
+    },
+    {
+     "key": "tarih",
+     "label": "Tarihler",
+     "type": "date",
+     "options": [],
+     "column": true
+    },
+    {
+     "key": "tarih_bitis",
+     "label": "Bitiş",
+     "type": "date",
+     "options": [],
+     "column": false
+    }
+   ],
+   "views": [
+    {
+     "id": "tum-kitaplar",
+     "name": "Tüm Kitaplar",
+     "layout": "table",
+     "properties": [
+      "title",
+      "yazar",
+      "dil",
+      "tur",
+      "durum",
+      "sayfa",
+      "tarih"
+     ],
+     "sort": [
+      {
+       "field": "durum",
+       "dir": "asc"
+      }
+     ]
+    },
+    {
+     "id": "okunacak-kitaplar",
+     "name": "Okunacak Kitaplar",
+     "layout": "table",
+     "properties": [
+      "title",
+      "yazar",
+      "dil",
+      "tur",
+      "durum",
+      "sayfa",
+      "tarih"
+     ],
+     "filter": {
+      "match": "all",
+      "rules": [
+       {
+        "field": "durum",
+        "op": "is_not",
+        "value": "Okundu"
+       },
+       {
+        "field": "durum",
+        "op": "is_not",
+        "value": "Puanlandı"
+       }
+      ]
+     }
+    },
+    {
+     "id": "biten-kitaplar",
+     "name": "Biten Kitaplar",
+     "layout": "table",
+     "properties": [
+      "title",
+      "yazar",
+      "dil",
+      "tur",
+      "durum",
+      "tarih"
+     ],
+     "filter": {
+      "match": "any",
+      "rules": [
+       {
+        "field": "durum",
+        "op": "is",
+        "value": "Okundu"
+       },
+       {
+        "field": "durum",
+        "op": "is",
+        "value": "Puanlandı"
+       }
+      ]
+     }
+    },
+    {
+     "id": "kitap-okuma-plani",
+     "name": "Kitap Okuma Planı",
+     "layout": "timeline",
+     "properties": [
+      "title"
+     ],
+     "sort": [
+      {
+       "field": "tarih",
+       "dir": "asc"
+      }
+     ],
+     "timeline": {
+      "start": "tarih",
+      "end": "tarih_bitis"
+     }
+    }
+   ]
+  },
+  {
+   "key": "filmler",
+   "label": "Filmler",
+   "icon": "film",
+   "kind": "table",
+   "columns": [
+    "Film",
+    "Yıl",
+    "Durum",
+    "Puanım (10)",
+    "Yönetmen",
+    "Tür",
+    "Platformlar"
+   ],
+   "items": [
+    {
+     "title": "Stalker",
+     "fields": {
+      "Yönetmen": "Andrei Tarkovsky",
+      "Tür": "Bilim Kurgu",
+      "Durum": "İzlendi",
+      "Yıl": "1979",
+      "Puanım (10)": "9",
+      "Platformlar": "MUBI",
+      "Platform Kontrolü": "{D-17}"
+     }
+    },
+    {
+     "title": "Yol",
+     "fields": {
+      "Yönetmen": "Şerif Gören",
+      "Tür": "Dram",
+      "Durum": "İzlenecek",
+      "Yıl": "1982",
+      "Watchlist Tarihi": "{D-5}",
+      "Platformlar": "Prime Video"
+     }
+    },
+    {
+     "title": "Metropolis",
+     "fields": {
+      "Yönetmen": "Fritz Lang",
+      "Tür": "Bilim Kurgu",
+      "Durum": "İzlenecek",
+      "Yıl": "1927",
+      "Puanım (10)": "7",
+      "Platformlar": "Netflix, Apple TV Store",
+      "Watchlist Tarihi": "{D-40}",
+      "Platform Kontrolü": "{D-17}"
+     }
+    },
+    {
+     "title": "Uzak",
+     "fields": {
+      "Yönetmen": "Nuri Bilge Ceylan",
+      "Tür": "Dram",
+      "Durum": "İzlendi",
+      "Yıl": "2002",
+      "Puanım (10)": "7",
+      "Platformlar": "Netflix, Apple TV Store",
+      "Platform Kontrolü": "{D-17}"
+     }
+    },
+    {
+     "title": "12 Angry Men",
+     "fields": {
+      "Yıl": "1957",
+      "Durum": "İzlendi",
+      "Puanım (10)": "10",
+      "Yönetmen": "Sidney Lumet",
+      "Tür": "Dram",
+      "Platformlar": "MUBI",
+      "Platform Kontrolü": "{D-17}"
+     }
+    },
+    {
+     "title": "Interstellar",
+     "fields": {
+      "Yıl": "2014",
+      "Durum": "İzlendi",
+      "Puanım (10)": "10",
+      "Yönetmen": "Christopher Nolan",
+      "Tür": "Bilim Kurgu, Dram",
+      "Platformlar": "Netflix, Apple TV Store, Max",
+      "Platform Kontrolü": "{D-17}"
+     }
+    },
+    {
+     "title": "The Seventh Seal",
+     "fields": {
+      "Yıl": "1957",
+      "Durum": "İzlenecek",
+      "Yönetmen": "Ingmar Bergman",
+      "Tür": "Dram",
+      "Platformlar": "MUBI",
+      "Watchlist Tarihi": "{D-2}"
+     }
+    },
+    {
+     "title": "Paterson",
+     "fields": {
+      "Yıl": "2016",
+      "Durum": "İzlenecek",
+      "Yönetmen": "Jim Jarmusch",
+      "Tür": "Dram, Komedi",
+      "Platformlar": "Prime Video, MUBI",
+      "Watchlist Tarihi": "{D-21}"
+     }
+    },
+    {
+     "title": "Arrival",
+     "fields": {
+      "Yıl": "2016",
+      "Durum": "İzlendi",
+      "Puanım (10)": "8",
+      "Yönetmen": "Denis Villeneuve",
+      "Tür": "Bilim Kurgu, Dram",
+      "Platformlar": "Netflix, Prime Video"
+     }
+    }
+   ],
+   "emoji": "🎬",
+   "color": "orange",
+   "schema": [
+    {
+     "key": "yil",
+     "label": "Yıl",
+     "type": "number",
+     "options": [],
+     "column": true
+    },
+    {
+     "key": "durum",
+     "label": "Durum",
+     "type": "select",
+     "options": [
+      "İzlenecek",
+      "İzlendi"
+     ],
+     "column": true,
+     "colors": {
+      "İzlenecek": "yellow",
+      "İzlendi": "green"
+     }
+    },
+    {
+     "key": "puan",
+     "label": "Puanım (10)",
+     "type": "number",
+     "options": [],
+     "column": true
+    },
+    {
+     "key": "yonetmen",
+     "label": "Yönetmen",
+     "type": "text",
+     "options": [],
+     "column": true
+    },
+    {
+     "key": "tur",
+     "label": "Tür",
+     "type": "multi",
+     "options": [
+      "Dram",
+      "Komedi",
+      "Aksiyon",
+      "Gerilim",
+      "Bilim Kurgu"
+     ],
+     "column": true,
+     "colors": {
+      "Dram": "blue",
+      "Komedi": "yellow",
+      "Aksiyon": "red",
+      "Gerilim": "orange",
+      "Bilim Kurgu": "green"
+     }
+    },
+    {
+     "key": "platformlar",
+     "label": "Platformlar",
+     "type": "multi",
+     "options": [
+      "Netflix",
+      "Prime Video",
+      "Disney+",
+      "MUBI",
+      "Max",
+      "Apple TV+",
+      "Apple TV Store"
+     ],
+     "column": true,
+     "colors": {
+      "Netflix": "red",
+      "Prime Video": "blue",
+      "Disney+": "purple",
+      "MUBI": "orange",
+      "Max": "blue",
+      "Apple TV+": "gray",
+      "Apple TV Store": "default"
+     }
+    },
+    {
+     "key": "izleme_listesi_tarihi",
+     "label": "Watchlist Tarihi",
+     "type": "date",
+     "options": [],
+     "column": false
+    },
+    {
+     "key": "platform_kontrolu",
+     "label": "Platform Kontrolü",
+     "type": "date",
+     "options": [],
+     "column": false
+    }
+   ],
+   "views": [
+    {
+     "id": "izlenecek",
+     "name": "İzlenecek",
+     "layout": "table",
+     "properties": [
+      "title",
+      "yil",
+      "platformlar",
+      "izleme_listesi_tarihi"
+     ],
+     "filter": {
+      "match": "all",
+      "rules": [
+       {
+        "field": "durum",
+        "op": "is",
+        "value": "İzlenecek"
+       }
+      ]
+     },
+     "sort": [
+      {
+       "field": "izleme_listesi_tarihi",
+       "dir": "desc"
+      }
+     ]
+    },
+    {
+     "id": "izlenenler",
+     "name": "İzlenenler",
+     "layout": "table",
+     "properties": [
+      "title",
+      "yil",
+      "puan"
+     ],
+     "filter": {
+      "match": "all",
+      "rules": [
+       {
+        "field": "durum",
+        "op": "is",
+        "value": "İzlendi"
+       }
+      ]
+     },
+     "sort": [
+      {
+       "field": "puan",
+       "dir": "desc"
+      }
+     ]
+    },
+    {
+     "id": "platformlara-gore",
+     "name": "Platformlara Göre",
+     "layout": "board",
+     "properties": [
+      "title",
+      "yil",
+      "durum",
+      "platform_kontrolu"
+     ],
+     "group_by": "platformlar",
+     "hide_empty_groups": true
+    },
+    {
+     "id": "tumu",
+     "name": "Tümü",
+     "layout": "table",
+     "properties": [
+      "title",
+      "durum",
+      "platform_kontrolu",
+      "platformlar",
+      "puan",
+      "tur",
+      "izleme_listesi_tarihi",
+      "yonetmen",
+      "yil"
+     ],
+     "sort": [
+      {
+       "field": "title",
+       "dir": "asc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "siirler",
+   "label": "Şiir Defteri",
+   "icon": "text.quote",
+   "kind": "table",
+   "columns": [
+    "Şiirler",
+    "Şair",
+    "Tarih"
+   ],
+   "items": [
+    {
+     "title": "Örnek şiir",
+     "fields": {
+      "Şair": "Örnek şair"
+     },
+     "body_md": "Birinci dize burada durur\nikinci dize onu izler\n\nyeni kıta, kısa bir dize"
+    }
+   ],
+   "emoji": "📒",
+   "color": "pink"
+  },
+  {
+   "key": "ders",
+   "label": "Ders Notları",
+   "icon": "graduationcap",
+   "kind": "pages",
+   "intro": "Ders ve çalışma notları.",
+   "items": [
+    {
+     "title": "Görsel Programlama Çalışma (MATLAB)",
+     "parent_path": [
+      "Ders Notları"
+     ],
+     "body_md": "# Temel komutlar\n\n1. Komut penceresini temizleyen komut: `clc`\n2. Yorum satırı başlatan karakter: `%`\n3. Tüm değişkenleri temizleyen komut: `clear all`\n\n## Değişken adları\n\n- Harfle başlar\n- Büyük/küçük harf duyarlıdır\n- **Boşluk** içeremez\n\n| Komut | Ne yapar |\n|---|---|\n| `clc` | Komut penceresini temizler |\n| `clear` | Değişkenleri siler |\n| `who` | Değişkenleri listeler |\n\n> Not: örnek çalışma sayfası.\n\n```\nx = linspace(0, 2*pi, 100);\nplot(x, sin(x))\n```"
+    },
+    {
+     "title": "Haftalık özet",
+     "parent_path": [
+      "Ders Notları",
+      "Dönem"
+     ],
+     "body_md": "Örnek ders özeti. Bu metin demo kip içindir."
+    },
+    {
+     "title": "Kontrol Sistemleri",
+     "parent_path": [
+      "2026-27 Güz"
+     ],
+     "body_md": "**Durum:** Vize çalışması.\n\n### Konular\n\n- Transfer fonksiyonu, blok diyagram\n- Kararlılık: Routh–Hurwitz\n- Kök yer eğrisi\n\n> Örnek ders sayfası; PDF'ler demo kip içindir.",
+     "pdfs": [
+      {
+       "id": "de70000000000001",
+       "title": "Kontrol Ezber Notu",
+       "file": "Kontrol-Ezber-Notu-Telefon.pdf",
+       "size": 412345,
+       "modified": "2026-11-07T06:15:00+00:00"
+      },
+      {
+       "id": "de70000000000002",
+       "title": "Kontrol Vize Calisma Kagidi",
+       "file": "Kontrol-Vize-Calisma-Kagidi-Telefon.pdf",
+       "size": 968112,
+       "modified": "2026-11-05T18:40:00+00:00"
+      }
+     ],
+     "emoji": "🎛️"
+    },
+    {
+     "title": "Ayrık Matematik",
+     "parent_path": [
+      "2026-27 Güz"
+     ],
+     "body_md": "### Vize\n\n- Önermeler mantığı\n- Kümeler ve bağıntılar",
+     "pdfs": [
+      {
+       "id": "de70000000000003",
+       "title": "Ayrik Ezber Notu",
+       "file": "Ayrik-Ezber-Notu-Telefon.pdf",
+       "size": 382282,
+       "modified": "2026-11-07T06:15:00+00:00"
+      }
+     ],
+     "emoji": "🧮"
+    }
+   ],
+   "emoji": "🎓",
+   "color": "purple"
+  },
+  {
+   "key": "arastirmalar",
+   "label": "Araştırmalar",
+   "icon": "magnifyingglass",
+   "kind": "pages",
+   "items": [
+    {
+     "title": "🗺️ Örnek araştırma",
+     "parent_path": [
+      "Araştırmalar"
+     ],
+     "body_md": "## Soru\n\nÖrnek araştırma sorusu.\n\n## Kaynaklar\n\n- Kaynak bir\n- Kaynak iki",
+     "cover": "demo-arastirma"
+    }
+   ],
+   "emoji": "🔬",
+   "color": "green"
+  },
+  {
+   "key": "yer-imleri",
+   "label": "Yer imleri",
+   "icon": "bookmark",
+   "kind": "pages",
+   "intro": "Kaydedilen bağlantılar burada toplanır.",
+   "items": [],
+   "emoji": "🌐",
+   "color": "blue"
+  },
+  {
+   "key": "arsiv",
+   "label": "Arşiv",
+   "icon": "archivebox",
+   "kind": "pages",
+   "items": [
+    {
+     "title": "Eski not",
+     "parent_path": [
+      "Arşiv"
+     ],
+     "body_md": "Arşivlenmiş örnek not."
+    },
+    {
+     "title": "Tamamlanan proje",
+     "parent_path": [
+      "Arşiv",
+      "Projeler"
+     ],
+     "body_md": "Tamamlanmış örnek proje notu."
+    }
+   ],
+   "emoji": "🗄️",
+   "color": "gray"
+  }
+ ],
+ "journal": [
+  {
+   "day": "{D-1}",
+   "ozet": "Örnek günlük özeti: sakin bir gün.",
+   "kisiler": [],
+   "yerler": [
+    "Ev",
+    "Kitapçı, Bahariye"
+   ],
+   "etiketler": [
+    "örnek"
+   ],
+   "blocks": [
+    {
+     "source": "notion",
+     "body_md": "Örnek günlük metni. Bu paragraf demo kip içindir.\n\n- Günün ilk notu\n- Günün ikinci notu"
+    }
+   ]
+  },
+  {
+   "day": "{D-2}",
+   "ozet": "Örnek özet: ders günü.",
+   "kisiler": [
+    "Örnek kişi"
+   ],
+   "yerler": [
+    "Okul"
+   ],
+   "etiketler": [
+    "ders"
+   ],
+   "blocks": [
+    {
+     "source": "mesajlar",
+     "body_md": "**09:12** Örnek mesaj satırı.\n\n**18:40** İkinci örnek satır."
+    }
+   ]
+  },
+  {
+   "day": "{D-6}",
+   "ozet": "Örnek özet: hafta sonu.",
+   "kisiler": [],
+   "yerler": [
+    "Moda Sahili"
+   ],
+   "etiketler": [],
+   "blocks": [
+    {
+     "source": "notion",
+     "body_md": "Hafta sonu için örnek günlük girdisi."
+    },
+    {
+     "source": "mesajlar",
+     "body_md": "**21:05** Örnek mesaj."
+    }
+   ]
+  }
+ ],
+ "cover": "demo-ana"
+}

@@ -1,0 +1,19 @@
+#!/bin/bash
+# Telegram'dan gelen eser mesajını (kitap/film/şiir adı, "izledim 8") Defter koleksiyonuna yazar.
+# Defter mesajı sınıflandırır, var olan kaydı günceller ya da ekler; dizi listeye girmez.
+# Hermes kullanır (notion-job skill'i, SOUL.md "Not yakalama"). 19 Kas 2026'dan beri
+# Notion'daki Film/Kitap Listesi arşivdir; bu yol onun yerine geçer.
+# Kurulum: /usr/local/bin/defter-eser (root:root 0755), anahtar /etc/hermes/defter.token.
+# Kullanım: defter-eser '<Osman'ın mesajı, kelimesi kelimesine>'
+set -euo pipefail
+metin="${1:-}"
+[[ -n "${metin// }" ]] || { echo "defter-eser: metin boş" >&2; exit 2; }
+TOKEN="$(cat /etc/hermes/defter.token)"
+body="$(python3 -c 'import json,sys; print(json.dumps({"text": sys.argv[1]}, ensure_ascii=False))' "$metin")"
+out="$(curl -sS --fail-with-body -m 180 -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  --data-binary "$body" http://127.0.0.1:8795/v1/collections/capture)" || { echo "Defter'e yazılamadı: $out" >&2; exit 1; }
+printf '%s' "$out" | python3 -c 'import json,sys
+d = json.load(sys.stdin)
+label = {"filmler": "Filmler", "kitaplar": "Kitaplar", "siirler": "Şiirler"}.get(d.get("collection"), "")
+alanlar = " · ".join(f"{k}: {v}" for k, v in (d.get("fields") or {}).items())
+print(d.get("message", "?") + (f" ({label})" if label else "") + (f" — {alanlar}" if alanlar else ""))'

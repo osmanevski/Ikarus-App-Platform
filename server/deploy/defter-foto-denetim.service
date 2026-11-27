@@ -1,0 +1,15 @@
+[Unit]
+Description=Defter: fotoğraf konumlarını denetle (yeniden türet, ayıklananları bildir)
+After=network-online.target defter.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/defter-foto-denetim
+StateDirectory=defter-foto-denetim
+ProtectSystem=strict
+ProtectHome=true
+# SQLite salt-okunur bağlantıda da WAL yan dosyasına (-shm) yazar.
+ReadWritePaths=/var/lib/defter-foto-denetim /var/lib/defter/data
+PrivateTmp=true
+NoNewPrivileges=true

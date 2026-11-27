@@ -1,0 +1,7 @@
+// Sunucu adresi koda yazılmaz (public kopya, 27 Kas 2026).
+// Kendi adresini gitignore edilen Config/Yerel.xcconfig içine yaz:
+//   DEFTER_SERVER = https:/$()/alan-adin.example/defter
+// Apple takım kimliği de orada: DEVELOPMENT_TEAM = <takım>
+// Boş kalırsa uygulama adresi Ayarlar > Sunucu'dan ister.
+DEFTER_SERVER =
+#include? "Yerel.xcconfig"

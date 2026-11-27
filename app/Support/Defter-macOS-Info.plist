@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>tr</string>
+	<key>CFBundleDisplayName</key>
+	<string>İkarus</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>tr</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>İkarus</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>DefterKeychainGroup</key>
+	<string>$(AppIdentifierPrefix)com.osmanevski.defter.paylasim</string>
+	<key>DefterServer</key>
+	<string>$(DEFTER_SERVER)</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.lifestyle</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Gün, hafta ve ay görünümlerinde Takvim etkinliklerini göstermek ve İkarus'un önerdiği, senin onayladığın etkinlikleri eklemek için. Takvim yalnız bu Mac'te kullanılır, sunucuya gönderilmez.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>İkarus'un önerdiği ve senin onayladığın takvim olaylarını eklemek için. Takvim yalnız bu Mac'te yazılır, sunucuya gönderilmez.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Sesli günlük kaydı için. Ses kendi Defter sunucuna yüklenir, dökümü orada çıkarılır.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Gün görünümünde her durağın altında, o saatte ve o yerde çektiğin fotoğrafları göstermek için. Fotoğraflar yalnız bu Mac'te okunur; kopyalanmaz, sunucuya gönderilmez.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Gün görünümünde o günün anımsatıcılarını göstermek ve İkarus'un önerdiği, senin onayladığın anımsatıcıları eklemek için. Anımsatıcılar yalnız bu Mac'te kullanılır, sunucuya gönderilmez.</string>
+</dict>
+</plist>

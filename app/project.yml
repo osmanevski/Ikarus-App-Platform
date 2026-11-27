@@ -1,0 +1,214 @@
+name: Defter
+options:
+  bundleIdPrefix: com.osmanevski
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "15.0"
+  createIntermediateGroups: true
+  # Uygulamanın dili Türkçe: Siri cümleleri (App Shortcuts) bu dilde kaydolur (25 Kas: "en" iken
+  # Türkçe Siri "İkarus'a not al"ı tanımadı).
+  developmentLanguage: tr
+configFiles:
+  Debug: Config/Sunucu.xcconfig
+  Release: Config/Sunucu.xcconfig
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+targets:
+  # Ürün adları ASCII: Türkçe karakter imzayı bozuyor (Almıla TestFlight dersi).
+  # Görünen ad CFBundleDisplayName ile "İkarus" (Osman, 19 Kas 2026); sunucu ve kod adı Defter kalır.
+  Defter:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+    info:
+      path: Support/Defter-iOS-Info.plist
+      properties:
+        CFBundleDisplayName: İkarus
+        DefterServer: $(DEFTER_SERVER)
+        DefterKeychainGroup: $(AppIdentifierPrefix)com.osmanevski.defter.paylasim
+        # Menü çubuğu ve "Hakkında / Çık" bu adı okur; uygulamanın adı İkarus (dosya ve kimlik Defter kalır).
+        CFBundleName: İkarus
+        CFBundleDevelopmentRegion: tr
+        CFBundleLocalizations: [tr]
+        # Siri adı farklı duyabilir (26 Kas: "Bunun için bir uygulama görmüyorum"): aynı uygulamanın okunuşları (iOS en çok 3 kabul ediyor).
+        INAlternativeAppNames:
+          - { INAlternativeAppName: Ikarus }
+          - { INAlternativeAppName: İkaros }
+          - { INAlternativeAppName: Ikaros }
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: { UIColorName: Paper }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        # Arka planda yalnız konum: CLVisit + önemli yer değişikliği uygulamayı uyandırır.
+        # audio: Siri'den başlayan kayıt arka planda sürsün (Canlı Etkinlik açıkken, 25 Kas 2026).
+        # remote-notification: sessiz bildirim kapalı uygulamayı uyandırır, bekleyen komutu yazar (26 Kas 2026).
+        UIBackgroundModes: [location, audio, remote-notification]
+        NSSupportsLiveActivities: true
+        # Widget bağlantıları (25 Kas 2026): ikarus://kayit, ikarus://bugun.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.osmanevski.defter
+            CFBundleURLSchemes: [ikarus]
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+        NSLocationWhenInUseUsageDescription: "İkarus, kayıt bıraktığın anın konumunu not eder ve gününün durak ve yolculuk çizelgesini çıkarır. Konum yalnız kendi Defter sunucuna gider."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Not almasan da gününün zaman çizelgesi oluşsun diye İkarus arka planda yalnız bir yere varışını, ayrılışını ve ~500 m'lik yer değişikliklerini kaydeder; sürekli GPS açmaz. Konum yalnız kendi Defter sunucuna gider, başka hiçbir yere gönderilmez."
+        NSPhotoLibraryUsageDescription: "Çektiğin fotoğrafların yalnız saatini ve konumunu okur; gününün durak çizelgesindeki boşlukları doldurur. Fotoğrafın kendisi telefondan çıkmaz, konum yalnız kendi Defter sunucuna gider."
+        NSMotionUsageDescription: "Yolculuklarının yürüyüş mü, araç mı, bisiklet mi olduğunu iPhone'un zaten tuttuğu hareket geçmişinden okur. Ek pil harcamaz; veri yalnız kendi Defter sunucuna gider."
+        NSCalendarsFullAccessUsageDescription: "Bugün ve Takvim ekranlarında derslerini ve etkinliklerini göstermek, İkarus'un hazırladığı ve senin \"Ekle\" dediğin etkinlikleri takvimine eklemek için. Onayın olmadan hiçbir şey yazılmaz; takvim sunucuya gönderilmez."
+        NSRemindersFullAccessUsageDescription: "Bugün ekranında vadesi gelen anımsatıcıları göstermek ve İkarus'un hazırladığı, senin \"Ekle\" dediğin anımsatıcıları eklemek için. Onayın olmadan hiçbir şey yazılmaz; anımsatıcılar sunucuya gönderilmez."
+        NSFaceIDUsageDescription: "İkarus'u açarken günlüğünü ve kayıtlarını yalnız senin görebilmen için. Yüz verisi uygulamaya gelmez; doğrulamayı iPhone yapar."
+        NSSpeechRecognitionUsageDescription: "Sor çubuğunda kısa sesli soruyu yazıya çevirmek için. Cihaz içi tanıma varsa ses telefondan çıkmaz."
+        NSMicrophoneUsageDescription: "Sesli günlük kaydı için. Ses, dökümü çıkarılmak üzere kendi Defter sunucuna yüklenir; asıl ses Google Drive'ında saklanır ve yüklendiği doğrulanınca telefondan silinir."
+    # Widget token'ı ve sunucu adresini bu ortak anahtarlık grubundan okur.
+    entitlements:
+      path: Support/Defter-iOS.entitlements
+      properties:
+        aps-environment: development
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)com.osmanevski.defter
+          - $(AppIdentifierPrefix)com.osmanevski.defter.paylasim
+    dependencies:
+      - target: DefterWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.osmanevski.defter
+        PRODUCT_NAME: Defter
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  # Bugün widget'ı (25 Kas 2026): ana ekran (küçük, orta) ve kilit ekranı. Sunucudan bugünü kendi çeker.
+  DefterWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared/Model
+      - Shared/Net
+      - Shared/Queue
+      - Shared/Device/Keychain.swift
+      # Kayıt düğmesinin türü (Denetim Merkezi, Konuş); işi uygulama yapar (WIDGET_EXT).
+      - Shared/App/KayitDugme.swift
+    info:
+      path: Support/DefterWidget-Info.plist
+      properties:
+        CFBundleDisplayName: İkarus
+        DefterServer: $(DEFTER_SERVER)
+        DefterKeychainGroup: $(AppIdentifierPrefix)com.osmanevski.defter.paylasim
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        # Takvim widget'ı telefondaki etkinlikleri okur (izin uygulamanınkidir); sunucuya gitmez.
+        NSCalendarsFullAccessUsageDescription: "Takvim widget'ında bugünün ve önümüzdeki günlerin etkinliklerini göstermek için. Takvim yalnız telefonda okunur, sunucuya gönderilmez."
+    entitlements:
+      path: Support/DefterWidget.entitlements
+      properties:
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)com.osmanevski.defter.paylasim
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.osmanevski.defter.widget
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) WIDGET_EXT
+        PRODUCT_NAME: DefterWidget
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: WidgetBackground
+        SKIP_INSTALL: YES
+  DefterMac:
+    type: application
+    platform: macOS
+    # Açılışta pencereyi garanti eden sahne ayarları (defaultLaunchBehavior) macOS 15 ister.
+    deploymentTarget: "15.0"
+    sources:
+      - path: Shared
+      # Mac'in kendi arayüzü (yalnız bu hedefte): pencere, kenar çubuğu, çalışma alanları.
+      - path: Mac
+    info:
+      path: Support/Defter-macOS-Info.plist
+      properties:
+        CFBundleDisplayName: İkarus
+        DefterServer: $(DEFTER_SERVER)
+        DefterKeychainGroup: $(AppIdentifierPrefix)com.osmanevski.defter.paylasim
+        # Menü çubuğu ve "Hakkında / Çık" bu adı okur; uygulamanın adı İkarus (dosya ve kimlik Defter kalır).
+        CFBundleName: İkarus
+        # Sistem menüleri (Dosya, Düzen, Pencere…) uygulamanın dilinde: Türkçe.
+        CFBundleDevelopmentRegion: tr
+        CFBundleLocalizations: [tr]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.lifestyle
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+        NSMicrophoneUsageDescription: "Sesli günlük kaydı için. Ses kendi Defter sunucuna yüklenir, dökümü orada çıkarılır."
+        # Takvim ve Anımsatıcılar yalnız bu Mac'te: görünümlerde okunur; İkarus'un önerdiğini Osman onaylayınca yazılır. Sunucuya gitmez.
+        NSCalendarsFullAccessUsageDescription: "Gün, hafta ve ay görünümlerinde Takvim etkinliklerini göstermek ve İkarus'un önerdiği, senin onayladığın etkinlikleri eklemek için. Takvim yalnız bu Mac'te kullanılır, sunucuya gönderilmez."
+        NSCalendarsWriteOnlyAccessUsageDescription: "İkarus'un önerdiği ve senin onayladığın takvim olaylarını eklemek için. Takvim yalnız bu Mac'te yazılır, sunucuya gönderilmez."
+        NSPhotoLibraryUsageDescription: "Gün görünümünde her durağın altında, o saatte ve o yerde çektiğin fotoğrafları göstermek için. Fotoğraflar yalnız bu Mac'te okunur; kopyalanmaz, sunucuya gönderilmez."
+        NSRemindersFullAccessUsageDescription: "Gün görünümünde o günün anımsatıcılarını göstermek ve İkarus'un önerdiği, senin onayladığın anımsatıcıları eklemek için. Anımsatıcılar yalnız bu Mac'te kullanılır, sunucuya gönderilmez."
+    # Mac konum yazmaz (GPS yok, arka plan konumu yok); yalnız okur.
+    entitlements:
+      path: Support/DefterMac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.device.audio-input: true
+        # Takvim ve Anımsatıcılar: cihazda okunur (MacCalendarStore), onaylı eylemle yazılır (MacActions).
+        com.apple.security.personal-information.calendars: true
+        # Fotoğraflar kitaplığı: durakta çekilen kareler gösterilir (yalnız okuma).
+        com.apple.security.personal-information.photos-library: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.osmanevski.defter.mac
+        PRODUCT_NAME: Defter
+        # Plist dosyası tam; Xcode üretirse CFBundleName'i PRODUCT_NAME (Defter) ile ezer.
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  DefterTests:
+    # Saf mantık testleri (gün sınırı, kuyruk, JSON, HTTP isteği): uygulamayı açmadan, Mac'te.
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+      - Shared/Model
+      - Shared/Net
+      - Shared/Queue
+      - Shared/Device/LocationService.swift
+      - Mac/MacLogic.swift
+      - Mac/MacPaletteLogic.swift
+      - path: Shared/Resources/demo.json
+        buildPhase: resources
+      - path: Shared/Resources/demo-notlar.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.osmanevski.defter.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Defter:
+    build:
+      targets:
+        Defter: all
+    run:
+      config: Debug
+      commandLineArguments:
+        "-demo": false
+  DefterMac:
+    build:
+      targets:
+        DefterMac: all
+        DefterTests: [test]
+    test:
+      targets: [DefterTests]
+  DefterTests:
+    build:
+      targets:
+        DefterTests: all
+    test:
+      targets: [DefterTests]

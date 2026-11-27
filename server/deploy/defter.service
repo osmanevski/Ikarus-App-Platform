@@ -1,0 +1,51 @@
+[Unit]
+# Defter API — sesli günlük, konum zaman çizelgesi, İkarus'a sor.
+# Kurulum: /etc/systemd/system/defter.service. Caddy: <alan-adı>/defter/* → 127.0.0.1:8795
+Description=Defter API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=defter
+Group=defter
+WorkingDirectory=/opt/defter/server
+EnvironmentFile=/etc/defter/defter.env
+# İkarus'a sor: Osman'ın Claude aboneliği (Hermes'in kullandığı setup-token). API anahtarı yok.
+EnvironmentFile=-/etc/hermes/claude.env
+Environment=HOME=/var/lib/defter
+Environment=DEFTER_DATA=/var/lib/defter/data
+Environment=DEFTER_VAULT=/var/lib/defter/vault
+# Ders PDF'leri (vault dışında; Mac'ten server/scripts/ders-pdf-esitle gönderir).
+Environment=DEFTER_DERS_PDF=/var/lib/defter/ders-pdf
+# Notion kapak görselleri (vault dışında; Mac'ten server/scripts/kapak-esitle gönderir).
+Environment=DEFTER_KAPAK=/var/lib/defter/kapak
+Environment=DEFTER_TRANSCRIBER=faster
+Environment=DEFTER_AUDIO_STORE=rclone:gdrive:OsmanOS/Ses
+Environment=DEFTER_ENGINE=claude
+Environment=RCLONE_CONFIG=/var/lib/defter/rclone/rclone.conf
+Environment=HF_HOME=/var/lib/defter/hf
+Environment=HF_HUB_OFFLINE=1
+ExecStart=/opt/defter/venv/bin/uvicorn defter.app:create_app --factory --host 127.0.0.1 --port 8795 --proxy-headers
+Restart=on-failure
+RestartSec=5
+
+MemoryHigh=1500M
+MemoryMax=2000M
+CPUQuota=150%
+Nice=5
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/defter
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

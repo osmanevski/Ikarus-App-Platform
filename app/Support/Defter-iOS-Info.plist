@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>tr</string>
+	<key>CFBundleDisplayName</key>
+	<string>İkarus</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>tr</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>İkarus</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.osmanevski.defter</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>ikarus</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>DefterKeychainGroup</key>
+	<string>$(AppIdentifierPrefix)com.osmanevski.defter.paylasim</string>
+	<key>DefterServer</key>
+	<string>$(DEFTER_SERVER)</string>
+	<key>INAlternativeAppNames</key>
+	<array>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Ikarus</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>İkaros</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Ikaros</string>
+		</dict>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Bugün ve Takvim ekranlarında derslerini ve etkinliklerini göstermek, İkarus'un hazırladığı ve senin "Ekle" dediğin etkinlikleri takvimine eklemek için. Onayın olmadan hiçbir şey yazılmaz; takvim sunucuya gönderilmez.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>İkarus'u açarken günlüğünü ve kayıtlarını yalnız senin görebilmen için. Yüz verisi uygulamaya gelmez; doğrulamayı iPhone yapar.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Not almasan da gününün zaman çizelgesi oluşsun diye İkarus arka planda yalnız bir yere varışını, ayrılışını ve ~500 m'lik yer değişikliklerini kaydeder; sürekli GPS açmaz. Konum yalnız kendi Defter sunucuna gider, başka hiçbir yere gönderilmez.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>İkarus, kayıt bıraktığın anın konumunu not eder ve gününün durak ve yolculuk çizelgesini çıkarır. Konum yalnız kendi Defter sunucuna gider.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Sesli günlük kaydı için. Ses, dökümü çıkarılmak üzere kendi Defter sunucuna yüklenir; asıl ses Google Drive'ında saklanır ve yüklendiği doğrulanınca telefondan silinir.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Yolculuklarının yürüyüş mü, araç mı, bisiklet mi olduğunu iPhone'un zaten tuttuğu hareket geçmişinden okur. Ek pil harcamaz; veri yalnız kendi Defter sunucuna gider.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Çektiğin fotoğrafların yalnız saatini ve konumunu okur; gününün durak çizelgesindeki boşlukları doldurur. Fotoğrafın kendisi telefondan çıkmaz, konum yalnız kendi Defter sunucuna gider.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Bugün ekranında vadesi gelen anımsatıcıları göstermek ve İkarus'un hazırladığı, senin "Ekle" dediğin anımsatıcıları eklemek için. Onayın olmadan hiçbir şey yazılmaz; anımsatıcılar sunucuya gönderilmez.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Sor çubuğunda kısa sesli soruyu yazıya çevirmek için. Cihaz içi tanıma varsa ses telefondan çıkmaz.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>audio</string>
+		<string>remote-notification</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>Paper</string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>

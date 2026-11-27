@@ -1,0 +1,10 @@
+.DS_Store
+.yerel/
+server/.data/
+server/.venv/
+app/build/
+app/DerivedData/
+*.xcodeproj/xcuserdata/
+app/build
+app/build.noindex/
+app/Config/Yerel.xcconfig

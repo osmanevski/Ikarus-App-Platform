@@ -1,0 +1,1852 @@
+{
+ "_note": "Defter demo verisi. API.md v1 biçimi; {D0} bugünün, {D-1} dünün gün anahtarıdır, uygulama yüklerken gerçek tarihe çevirir. app/tools/gen_demo.py ile üretildi.",
+ "days": {
+  "{D0}": {
+   "day": "{D0}",
+   "entries": [
+    {
+     "id": "fda0eb32-06bc-5970-835c-d6d90d13ca90",
+     "day": "{D0}",
+     "created_at": "{D0}T08:22:00+03:00",
+     "kind": "voice",
+     "text": null,
+     "transcript": "Sabah yürüyüşü. Hava serin ama güzel, Moda'dan iskeleye inerken martılar her zamanki gibi gürültülü. Vapurda okumak için kitabı yine evde unuttum, bari bugünü sesle tutayım.",
+     "transcript_kind": "whisper",
+     "status": "done",
+     "error": null,
+     "duration_s": 38.4,
+     "audio": {
+      "state": "uploaded",
+      "drive_id": "demo-drive-fda0eb32"
+     },
+     "location": {
+      "lat": 40.9895,
+      "lon": 29.0261,
+      "acc": 18.0
+     },
+     "stay_id": null
+    },
+    {
+     "id": "0a517be9-44aa-5020-9e09-ff7433d6fd7a",
+     "day": "{D0}",
+     "created_at": "{D0}T09:41:00+03:00",
+     "kind": "voice",
+     "text": null,
+     "transcript": "Kafedeyim. Defter fikri netleşti: Notion'daki her şeyi tek bir yerde, kendi sunucumda tutmak. Konum kendiliğinden işlesin, ben sadece konuşayım. Akşam bunu İkarus'la planlamak lazım, özellikle ses kayıtlarının Drive'a nasıl gideceğini.",
+     "transcript_kind": "whisper",
+     "status": "done",
+     "error": null,
+     "duration_s": 72.0,
+     "audio": {
+      "state": "uploaded",
+      "drive_id": "demo-drive-0a517be9"
+     },
+     "location": {
+      "lat": 41.04332,
+      "lon": 29.00571,
+      "acc": 12.0
+     },
+     "stay_id": "46781545-a26f-5529-90a3-b42e6df45104"
+    },
+    {
+     "id": "c0c4dee5-5012-5e88-bb94-944d842a7bd6",
+     "day": "{D0}",
+     "created_at": "{D0}T13:05:00+03:00",
+     "kind": "text",
+     "text": "Öğle yemeği Ali'yle. Defter'in konum kısmını anlattım; en çok \"burada değildim\" düzeltmesini sevdi.",
+     "transcript": null,
+     "transcript_kind": null,
+     "status": "done",
+     "error": null,
+     "duration_s": null,
+     "audio": {
+      "state": "missing",
+      "drive_id": null
+     },
+     "location": {
+      "lat": 41.07912,
+      "lon": 29.01091,
+      "acc": 12.0
+     },
+     "stay_id": "8987706f-e967-5335-b44a-a5dbf4d5d019"
+    },
+    {
+     "id": "3e5e0f75-64e5-5b39-bae3-9a49cdb7827e",
+     "day": "{D0}",
+     "created_at": "{D0}T19:38:00+03:00",
+     "kind": "voice",
+     "text": null,
+     "transcript": "Moda sahilindeyim, güneş çoktan battı ama ışıklar suya vuruyor. Gün uzundu, ofiste toplantılar bitmek bilmedi. Bu akşam erken yatıp yarın sabah koşuya çıkmak istiyorum.",
+     "transcript_kind": "whisper",
+     "status": "done",
+     "error": null,
+     "duration_s": 55.2,
+     "audio": {
+      "state": "uploaded",
+      "drive_id": "demo-drive-3e5e0f75"
+     },
+     "location": {
+      "lat": 40.981120000000004,
+      "lon": 29.02491,
+      "acc": 12.0
+     },
+     "stay_id": "cfe9130e-0d58-5406-ab6b-353baab3baaa"
+    },
+    {
+     "id": "b61cde9d-a6f2-506e-b37b-b8c2891f0ca2",
+     "day": "{D0}",
+     "created_at": "{D0}T22:10:00+03:00",
+     "kind": "voice",
+     "text": null,
+     "transcript": null,
+     "transcript_kind": null,
+     "status": "transcribing",
+     "error": null,
+     "duration_s": 24.6,
+     "audio": {
+      "state": "local",
+      "drive_id": null
+     },
+     "location": {
+      "lat": 40.98632,
+      "lon": 29.02741,
+      "acc": 12.0
+     },
+     "stay_id": "af6deeb0-789a-5145-a9e2-35b7f3128667"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "stay",
+     "id": "612ba8b3-8935-577b-a4c4-25d4aa3749ae",
+     "start": "{D0}T05:00:00+03:00",
+     "end": "{D0}T08:12:00+03:00",
+     "place": {
+      "id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+      "name": "Ev",
+      "named_by": "osman",
+      "lat": 40.9862,
+      "lon": 29.0275
+     },
+     "entry_ids": []
+    },
+    {
+     "type": "move",
+     "id": "4c754e31-7908-5dba-9501-e4935fb6f129",
+     "start": "{D0}T08:12:00+03:00",
+     "end": "{D0}T08:31:00+03:00",
+     "mode": "walking",
+     "distance_m": 810,
+     "path": [
+      [
+       40.9862,
+       29.0275
+      ],
+      [
+       40.9878,
+       29.0269
+      ],
+      [
+       40.9895,
+       29.0261
+      ],
+      [
+       40.9912,
+       29.0243
+      ],
+      [
+       40.9925,
+       29.023
+      ]
+     ],
+     "entry_ids": [
+      "fda0eb32-06bc-5970-835c-d6d90d13ca90"
+     ]
+    },
+    {
+     "type": "stay",
+     "id": "56ac07f2-4cb1-5034-b2a8-58be8822bcb8",
+     "start": "{D0}T08:31:00+03:00",
+     "end": "{D0}T08:45:00+03:00",
+     "place": {
+      "id": "f61a7daa-4eae-518f-bdb9-b3df8203119f",
+      "name": "Kadıköy İskelesi",
+      "named_by": "map",
+      "lat": 40.9925,
+      "lon": 29.023
+     },
+     "entry_ids": []
+    },
+    {
+     "type": "move",
+     "id": "0e64bc53-51a9-59b2-86a4-4dd8b29577fb",
+     "start": "{D0}T08:45:00+03:00",
+     "end": "{D0}T09:05:00+03:00",
+     "mode": "unknown",
+     "distance_m": 5760,
+     "path": [
+      [
+       40.9925,
+       29.023
+      ],
+      [
+       40.999,
+       29.016
+      ],
+      [
+       41.012,
+       29.009
+      ],
+      [
+       41.026,
+       29.005
+      ],
+      [
+       41.041,
+       29.007
+      ]
+     ],
+     "entry_ids": []
+    },
+    {
+     "type": "move",
+     "id": "ff7f759c-0373-5104-b1d2-45067a7129ad",
+     "start": "{D0}T09:05:00+03:00",
+     "end": "{D0}T09:12:00+03:00",
+     "mode": "walking",
+     "distance_m": 260,
+     "path": [
+      [
+       41.041,
+       29.007
+      ],
+      [
+       41.0421,
+       29.0065
+      ],
+      [
+       41.0432,
+       29.0058
+      ]
+     ],
+     "entry_ids": []
+    },
+    {
+     "type": "stay",
+     "id": "46781545-a26f-5529-90a3-b42e6df45104",
+     "start": "{D0}T09:12:00+03:00",
+     "end": "{D0}T10:20:00+03:00",
+     "place": {
+      "id": "9c28e97b-4597-530b-ab10-c73f9bbc1c62",
+      "name": "Köşe Kahve, Beşiktaş",
+      "named_by": "map",
+      "lat": 41.0432,
+      "lon": 29.0058
+     },
+     "entry_ids": [
+      "0a517be9-44aa-5020-9e09-ff7433d6fd7a"
+     ]
+    },
+    {
+     "type": "move",
+     "id": "e3918047-91b9-5449-afde-b30e17b580cb",
+     "start": "{D0}T10:20:00+03:00",
+     "end": "{D0}T10:46:00+03:00",
+     "mode": "automotive",
+     "distance_m": 4060,
+     "path": [
+      [
+       41.0432,
+       29.0058
+      ],
+      [
+       41.05,
+       29.008
+      ],
+      [
+       41.062,
+       29.012
+      ],
+      [
+       41.071,
+       29.013
+      ],
+      [
+       41.079,
+       29.011
+      ]
+     ],
+     "entry_ids": []
+    },
+    {
+     "type": "stay",
+     "id": "8987706f-e967-5335-b44a-a5dbf4d5d019",
+     "start": "{D0}T10:46:00+03:00",
+     "end": "{D0}T18:32:00+03:00",
+     "place": {
+      "id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+      "name": "Ofis",
+      "named_by": "osman",
+      "lat": 41.079,
+      "lon": 29.011
+     },
+     "entry_ids": [
+      "c0c4dee5-5012-5e88-bb94-944d842a7bd6"
+     ]
+    },
+    {
+     "type": "move",
+     "id": "95cff020-879e-5198-9732-ba32ac398744",
+     "start": "{D0}T18:32:00+03:00",
+     "end": "{D0}T19:14:00+03:00",
+     "mode": "automotive",
+     "distance_m": 10260,
+     "path": [
+      [
+       41.079,
+       29.011
+      ],
+      [
+       41.065,
+       29.02
+      ],
+      [
+       41.045,
+       29.034
+      ],
+      [
+       41.03,
+       29.04
+      ],
+      [
+       41.005,
+       29.035
+      ],
+      [
+       40.993,
+       29.028
+      ]
+     ],
+     "entry_ids": []
+    },
+    {
+     "type": "move",
+     "id": "76736add-5266-526a-996c-f6f6554745fd",
+     "start": "{D0}T19:14:00+03:00",
+     "end": "{D0}T19:26:00+03:00",
+     "mode": "walking",
+     "distance_m": 1360,
+     "path": [
+      [
+       40.993,
+       29.028
+      ],
+      [
+       40.987,
+       29.026
+      ],
+      [
+       40.981,
+       29.025
+      ]
+     ],
+     "entry_ids": []
+    },
+    {
+     "type": "stay",
+     "id": "cfe9130e-0d58-5406-ab6b-353baab3baaa",
+     "start": "{D0}T19:26:00+03:00",
+     "end": "{D0}T20:08:00+03:00",
+     "place": {
+      "id": "b7c2f535-e67e-5c09-9862-2421e46554e2",
+      "name": "Moda Sahili",
+      "named_by": "map",
+      "lat": 40.981,
+      "lon": 29.025
+     },
+     "entry_ids": [
+      "3e5e0f75-64e5-5b39-bae3-9a49cdb7827e"
+     ]
+    },
+    {
+     "type": "move",
+     "id": "4be16dc0-aeb3-5763-9e39-7d0523d0008c",
+     "start": "{D0}T20:08:00+03:00",
+     "end": "{D0}T20:19:00+03:00",
+     "mode": "walking",
+     "distance_m": 620,
+     "path": [
+      [
+       40.981,
+       29.025
+      ],
+      [
+       40.984,
+       29.026
+      ],
+      [
+       40.9862,
+       29.0275
+      ]
+     ],
+     "entry_ids": []
+    },
+    {
+     "type": "stay",
+     "id": "af6deeb0-789a-5145-a9e2-35b7f3128667",
+     "start": "{D0}T20:19:00+03:00",
+     "end": null,
+     "place": {
+      "id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+      "name": "Ev",
+      "named_by": "osman",
+      "lat": 40.9862,
+      "lon": 29.0275
+     },
+     "entry_ids": [
+      "b61cde9d-a6f2-506e-b37b-b8c2891f0ca2"
+     ]
+    }
+   ],
+   "grid": [
+    {
+     "slot": "{D0}T05:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T05:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T06:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T06:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T07:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T07:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T08:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T08:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": true
+    },
+    {
+     "slot": "{D0}T09:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": true
+    },
+    {
+     "slot": "{D0}T09:30:00+03:00",
+     "place_id": "9c28e97b-4597-530b-ab10-c73f9bbc1c62",
+     "label": "Köşe Kahve, Beşiktaş",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T10:00:00+03:00",
+     "place_id": "9c28e97b-4597-530b-ab10-c73f9bbc1c62",
+     "label": "Köşe Kahve, Beşiktaş",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T10:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": true
+    },
+    {
+     "slot": "{D0}T11:00:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T11:30:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T12:00:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T12:30:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T13:00:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T13:30:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T14:00:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T14:30:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T15:00:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T15:30:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T16:00:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T16:30:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T17:00:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T17:30:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T18:00:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T18:30:00+03:00",
+     "place_id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+     "label": "Ofis",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T19:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": true
+    },
+    {
+     "slot": "{D0}T19:30:00+03:00",
+     "place_id": "b7c2f535-e67e-5c09-9862-2421e46554e2",
+     "label": "Moda Sahili",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T20:00:00+03:00",
+     "place_id": "b7c2f535-e67e-5c09-9862-2421e46554e2",
+     "label": "Moda Sahili",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T20:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T21:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T21:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T22:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T22:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T23:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0}T23:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D0+1}T00:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D0+1}T00:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D0+1}T01:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D0+1}T01:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D0+1}T02:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D0+1}T02:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D0+1}T03:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D0+1}T03:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D0+1}T04:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D0+1}T04:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    }
+   ],
+   "fields": {
+    "ozet": "Kadıköy'den vapurla Beşiktaş'a geçildi; kafede Defter fikri netleşti, ofiste uzun bir gün, akşam Moda sahilinde yürüyüş.",
+    "kisiler": [
+     "Ali"
+    ],
+    "yerler": [
+     "Ev",
+     "Kadıköy İskelesi",
+     "Köşe Kahve, Beşiktaş",
+     "Ofis",
+     "Moda Sahili"
+    ],
+    "etiketler": [
+     "defter",
+     "vapur",
+     "iş"
+    ]
+   }
+  },
+  "{D-1}": {
+   "day": "{D-1}",
+   "entries": [
+    {
+     "id": "a339f4e5-2740-5a2e-959c-1a734070d77c",
+     "day": "{D-1}",
+     "created_at": "{D-1}T08:30:00+03:00",
+     "kind": "voice",
+     "text": null,
+     "transcript": "Fenerbahçe'ye kadar koştum, dönüşte bacaklar biraz ağırdı ama kafam açıldı. Haftada üç gün hedefini tutturuyorum.",
+     "transcript_kind": "whisper",
+     "status": "done",
+     "error": null,
+     "duration_s": 31.0,
+     "audio": {
+      "state": "uploaded",
+      "drive_id": "demo-drive-a339f4e5"
+     },
+     "location": {
+      "lat": 40.98632,
+      "lon": 29.02741,
+      "acc": 12.0
+     },
+     "stay_id": "5bd449b3-c7dd-525f-bc76-8511728eaf91"
+    },
+    {
+     "id": "115123c5-ef83-507c-a271-81c1a5b1c93f",
+     "day": "{D-1}",
+     "created_at": "{D-1}T12:15:00+03:00",
+     "kind": "text",
+     "text": "Bahariye'deki kitapçıda Tanpınar'ın Huzur'unun yeni baskısını buldum. Aldım.",
+     "transcript": null,
+     "transcript_kind": null,
+     "status": "done",
+     "error": null,
+     "duration_s": null,
+     "audio": {
+      "state": "missing",
+      "drive_id": null
+     },
+     "location": {
+      "lat": 40.98912,
+      "lon": 29.02891,
+      "acc": 12.0
+     },
+     "stay_id": "63f73022-fca6-5028-a4a9-84fa8e14f1b5"
+    },
+    {
+     "id": "f0a88a92-d7c0-5633-a2da-75ca8ad9b4ab",
+     "day": "{D-1}",
+     "created_at": "{D-1}T23:50:00+03:00",
+     "kind": "voice",
+     "text": null,
+     "transcript": "Akşam Huzur'a başladım. İstanbul'u bu kadar yavaş anlatan başka kimse yok. Yarın vapurda devam ederim.",
+     "transcript_kind": "whisper",
+     "status": "done",
+     "error": null,
+     "duration_s": 46.3,
+     "audio": {
+      "state": "uploaded",
+      "drive_id": "demo-drive-f0a88a92"
+     },
+     "location": {
+      "lat": 40.98632,
+      "lon": 29.02741,
+      "acc": 12.0
+     },
+     "stay_id": "78d3c832-5d4a-5709-b0f4-c8f1e13ecec1"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "stay",
+     "id": "3301f783-7a58-5089-b057-ea80450d8028",
+     "start": "{D-1}T05:00:00+03:00",
+     "end": "{D-1}T07:40:00+03:00",
+     "place": {
+      "id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+      "name": "Ev",
+      "named_by": "osman",
+      "lat": 40.9862,
+      "lon": 29.0275
+     },
+     "entry_ids": []
+    },
+    {
+     "type": "move",
+     "id": "5ce9ebe2-7aaa-54cd-9f12-56afa813c211",
+     "start": "{D-1}T07:40:00+03:00",
+     "end": "{D-1}T08:25:00+03:00",
+     "mode": "running",
+     "distance_m": 4060,
+     "path": [
+      [
+       40.9862,
+       29.0275
+      ],
+      [
+       40.98,
+       29.03
+      ],
+      [
+       40.973,
+       29.034
+      ],
+      [
+       40.9695,
+       29.037
+      ],
+      [
+       40.975,
+       29.033
+      ],
+      [
+       40.9862,
+       29.0275
+      ]
+     ],
+     "entry_ids": []
+    },
+    {
+     "type": "stay",
+     "id": "5bd449b3-c7dd-525f-bc76-8511728eaf91",
+     "start": "{D-1}T08:25:00+03:00",
+     "end": "{D-1}T11:30:00+03:00",
+     "place": {
+      "id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+      "name": "Ev",
+      "named_by": "osman",
+      "lat": 40.9862,
+      "lon": 29.0275
+     },
+     "entry_ids": [
+      "a339f4e5-2740-5a2e-959c-1a734070d77c"
+     ]
+    },
+    {
+     "type": "move",
+     "id": "f8777bee-2b1f-5d48-a3d7-0d0c3b4de42d",
+     "start": "{D-1}T11:30:00+03:00",
+     "end": "{D-1}T11:42:00+03:00",
+     "mode": "walking",
+     "distance_m": 340,
+     "path": [
+      [
+       40.9862,
+       29.0275
+      ],
+      [
+       40.9876,
+       29.0284
+      ],
+      [
+       40.989,
+       29.029
+      ]
+     ],
+     "entry_ids": []
+    },
+    {
+     "type": "stay",
+     "id": "63f73022-fca6-5028-a4a9-84fa8e14f1b5",
+     "start": "{D-1}T11:42:00+03:00",
+     "end": "{D-1}T12:40:00+03:00",
+     "place": {
+      "id": "561990fa-962f-5de4-80fd-300461d1dade",
+      "name": "Kitapçı, Bahariye",
+      "named_by": "map",
+      "lat": 40.989,
+      "lon": 29.029
+     },
+     "entry_ids": [
+      "115123c5-ef83-507c-a271-81c1a5b1c93f"
+     ]
+    },
+    {
+     "type": "move",
+     "id": "2bf8ccf5-e5ac-5360-bec2-4fad1f1285a6",
+     "start": "{D-1}T12:40:00+03:00",
+     "end": "{D-1}T12:52:00+03:00",
+     "mode": "walking",
+     "distance_m": 340,
+     "path": [
+      [
+       40.989,
+       29.029
+      ],
+      [
+       40.9876,
+       29.0284
+      ],
+      [
+       40.9862,
+       29.0275
+      ]
+     ],
+     "entry_ids": []
+    },
+    {
+     "type": "stay",
+     "id": "78d3c832-5d4a-5709-b0f4-c8f1e13ecec1",
+     "start": "{D-1}T12:52:00+03:00",
+     "end": "{D-1+1}T00:30:00+03:00",
+     "place": {
+      "id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+      "name": "Ev",
+      "named_by": "osman",
+      "lat": 40.9862,
+      "lon": 29.0275
+     },
+     "entry_ids": [
+      "f0a88a92-d7c0-5633-a2da-75ca8ad9b4ab"
+     ]
+    }
+   ],
+   "grid": [
+    {
+     "slot": "{D-1}T05:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T05:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T06:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T06:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T07:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T07:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T08:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": true
+    },
+    {
+     "slot": "{D-1}T08:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T09:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T09:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T10:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T10:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T11:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T11:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": true
+    },
+    {
+     "slot": "{D-1}T12:00:00+03:00",
+     "place_id": "561990fa-962f-5de4-80fd-300461d1dade",
+     "label": "Kitapçı, Bahariye",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T12:30:00+03:00",
+     "place_id": "561990fa-962f-5de4-80fd-300461d1dade",
+     "label": "Kitapçı, Bahariye",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T13:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T13:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T14:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T14:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T15:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T15:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T16:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T16:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T17:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T17:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T18:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T18:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T19:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T19:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T20:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T20:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T21:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T21:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T22:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T22:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T23:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1}T23:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1+1}T00:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-1+1}T00:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-1+1}T01:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-1+1}T01:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-1+1}T02:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-1+1}T02:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-1+1}T03:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-1+1}T03:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-1+1}T04:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-1+1}T04:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    }
+   ],
+   "fields": {
+    "ozet": "Sabah koşusu, Bahariye'de kitapçı, akşam okuma.",
+    "kisiler": [],
+    "yerler": [
+     "Ev",
+     "Kitapçı, Bahariye"
+    ],
+    "etiketler": [
+     "koşu",
+     "kitap"
+    ]
+   }
+  },
+  "{D-2}": {
+   "day": "{D-2}",
+   "entries": [
+    {
+     "id": "fbede5d7-878b-5e18-af2c-81c18c326d3f",
+     "day": "{D-2}",
+     "created_at": "{D-2}T12:30:00+03:00",
+     "kind": "voice",
+     "text": null,
+     "transcript": "Okulda sınav haftası başladı. Öğleden sonraki ders için slaytları sayfa sayfa okumam lazım, özetler yetmiyor.",
+     "transcript_kind": "whisper",
+     "status": "done",
+     "error": null,
+     "duration_s": 40.0,
+     "audio": {
+      "state": "uploaded",
+      "drive_id": "demo-drive-fbede5d7"
+     },
+     "location": {
+      "lat": 41.10512,
+      "lon": 29.02191,
+      "acc": 12.0
+     },
+     "stay_id": "ad1f20a5-35b5-58da-ba5e-d202bb55120e"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "stay",
+     "id": "a4cb5a47-1fd5-55cb-82bc-849b1f20dfdc",
+     "start": "{D-2}T05:00:00+03:00",
+     "end": "{D-2}T08:05:00+03:00",
+     "place": {
+      "id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+      "name": "Ev",
+      "named_by": "osman",
+      "lat": 40.9862,
+      "lon": 29.0275
+     },
+     "entry_ids": []
+    },
+    {
+     "type": "move",
+     "id": "ba70c117-27b1-5ae4-9551-8227b761dd1e",
+     "start": "{D-2}T08:05:00+03:00",
+     "end": "{D-2}T08:55:00+03:00",
+     "mode": "automotive",
+     "distance_m": 13400,
+     "path": [
+      [
+       40.9862,
+       29.0275
+      ],
+      [
+       41.005,
+       29.035
+      ],
+      [
+       41.045,
+       29.034
+      ],
+      [
+       41.075,
+       29.025
+      ],
+      [
+       41.105,
+       29.022
+      ]
+     ],
+     "entry_ids": []
+    },
+    {
+     "type": "stay",
+     "id": "ad1f20a5-35b5-58da-ba5e-d202bb55120e",
+     "start": "{D-2}T08:55:00+03:00",
+     "end": "{D-2}T16:10:00+03:00",
+     "place": {
+      "id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+      "name": "Okul",
+      "named_by": "osman",
+      "lat": 41.105,
+      "lon": 29.022
+     },
+     "entry_ids": [
+      "fbede5d7-878b-5e18-af2c-81c18c326d3f"
+     ]
+    },
+    {
+     "type": "move",
+     "id": "7af884e5-6ebb-5812-895e-6d84f063572c",
+     "start": "{D-2}T16:10:00+03:00",
+     "end": "{D-2}T17:05:00+03:00",
+     "mode": "automotive",
+     "distance_m": 13400,
+     "path": [
+      [
+       41.105,
+       29.022
+      ],
+      [
+       41.075,
+       29.025
+      ],
+      [
+       41.045,
+       29.034
+      ],
+      [
+       41.005,
+       29.035
+      ],
+      [
+       40.9862,
+       29.0275
+      ]
+     ],
+     "entry_ids": []
+    },
+    {
+     "type": "stay",
+     "id": "f39ed4b4-6485-5ae4-96c9-33a652ee6941",
+     "start": "{D-2}T17:05:00+03:00",
+     "end": "{D-2+1}T00:10:00+03:00",
+     "place": {
+      "id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+      "name": "Ev",
+      "named_by": "osman",
+      "lat": 40.9862,
+      "lon": 29.0275
+     },
+     "entry_ids": []
+    }
+   ],
+   "grid": [
+    {
+     "slot": "{D-2}T05:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T05:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T06:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T06:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T07:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T07:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T08:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T08:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": true
+    },
+    {
+     "slot": "{D-2}T09:00:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T09:30:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T10:00:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T10:30:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T11:00:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T11:30:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T12:00:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T12:30:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T13:00:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T13:30:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T14:00:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T14:30:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T15:00:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T15:30:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T16:00:00+03:00",
+     "place_id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+     "label": "Okul",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T16:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": true
+    },
+    {
+     "slot": "{D-2}T17:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": true
+    },
+    {
+     "slot": "{D-2}T17:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T18:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T18:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T19:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T19:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T20:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T20:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T21:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T21:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T22:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T22:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T23:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2}T23:30:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2+1}T00:00:00+03:00",
+     "place_id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+     "label": "Ev",
+     "moving": false
+    },
+    {
+     "slot": "{D-2+1}T00:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-2+1}T01:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-2+1}T01:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-2+1}T02:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-2+1}T02:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-2+1}T03:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-2+1}T03:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-2+1}T04:00:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    },
+    {
+     "slot": "{D-2+1}T04:30:00+03:00",
+     "place_id": null,
+     "label": null,
+     "moving": false
+    }
+   ],
+   "fields": {
+    "ozet": "Okulda uzun gün; sınav haftası başladı.",
+    "kisiler": [],
+    "yerler": [
+     "Ev",
+     "Okul"
+    ],
+    "etiketler": [
+     "okul"
+    ]
+   }
+  }
+ },
+ "days_list": {
+  "days": [
+   {
+    "day": "{D0}",
+    "entry_count": 5,
+    "voice_count": 4,
+    "first_line": "Sabah yürüyüşü. Hava serin ama güzel, Moda'dan iskeleye inerken martılar her zamanki gibi…",
+    "places": [
+     "Ev",
+     "Kadıköy İskelesi",
+     "Köşe Kahve, Beşiktaş",
+     "Ofis",
+     "Moda Sahili"
+    ]
+   },
+   {
+    "day": "{D-1}",
+    "entry_count": 3,
+    "voice_count": 2,
+    "first_line": "Fenerbahçe'ye kadar koştum, dönüşte bacaklar biraz ağırdı ama kafam açıldı. Haftada üç…",
+    "places": [
+     "Ev",
+     "Kitapçı, Bahariye"
+    ]
+   },
+   {
+    "day": "{D-2}",
+    "entry_count": 1,
+    "voice_count": 1,
+    "first_line": "Okulda sınav haftası başladı. Öğleden sonraki ders için slaytları sayfa sayfa okumam…",
+    "places": [
+     "Ev",
+     "Okul"
+    ]
+   }
+  ]
+ },
+ "places": {
+  "places": [
+   {
+    "id": "7699eca8-40d3-5f85-8df2-db95ab1bed40",
+    "name": "Ev",
+    "named_by": "osman",
+    "lat": 40.9862,
+    "lon": 29.0275
+   },
+   {
+    "id": "f61a7daa-4eae-518f-bdb9-b3df8203119f",
+    "name": "Kadıköy İskelesi",
+    "named_by": "map",
+    "lat": 40.9925,
+    "lon": 29.023
+   },
+   {
+    "id": "1c8b14dc-1a82-59c9-af32-5613cbfc92c9",
+    "name": "Beşiktaş İskelesi",
+    "named_by": "map",
+    "lat": 41.041,
+    "lon": 29.007
+   },
+   {
+    "id": "9c28e97b-4597-530b-ab10-c73f9bbc1c62",
+    "name": "Köşe Kahve, Beşiktaş",
+    "named_by": "map",
+    "lat": 41.0432,
+    "lon": 29.0058
+   },
+   {
+    "id": "c7c78ceb-011d-5028-8eb6-cbede8d30fae",
+    "name": "Ofis",
+    "named_by": "osman",
+    "lat": 41.079,
+    "lon": 29.011
+   },
+   {
+    "id": "b7c2f535-e67e-5c09-9862-2421e46554e2",
+    "name": "Moda Sahili",
+    "named_by": "map",
+    "lat": 40.981,
+    "lon": 29.025
+   },
+   {
+    "id": "561990fa-962f-5de4-80fd-300461d1dade",
+    "name": "Kitapçı, Bahariye",
+    "named_by": "map",
+    "lat": 40.989,
+    "lon": 29.029
+   },
+   {
+    "id": "33c7568a-f635-5ec1-9a16-681597a98a73",
+    "name": "Okul",
+    "named_by": "osman",
+    "lat": 41.105,
+    "lon": 29.022
+   },
+   {
+    "id": "27a01f84-ae02-5f1f-b391-1b252e5f7e3b",
+    "name": "Fenerbahçe Parkı",
+    "named_by": "map",
+    "lat": 40.9695,
+    "lon": 29.037
+   }
+  ]
+ },
+ "ask": [
+  {
+   "match": [
+    "nerede",
+    "nere",
+    "yer"
+   ],
+   "question": "Bugün nerelerdeydim?",
+   "answer": "Güne Kadıköy'deki evde başladın. 08:12'de iskeleye yürüdün, 08:45 vapuruyla Beşiktaş'a geçtin ve Köşe Kahve'de bir saatten fazla oturdun; Defter fikrini orada kaydettin. 10:46'dan 18:32'ye kadar ofisteydin. Dönüşte Moda Sahili'nde 40 dakika kaldın, 20:19'dan beri evdesin.",
+   "sources": [
+    {
+     "kind": "day",
+     "ref": "{D0}",
+     "title": "Bugünün günlüğü"
+    },
+    {
+     "kind": "entry",
+     "ref": "0a517be9-44aa-5020-9e09-ff7433d6fd7a",
+     "title": "Kafede, 09:41"
+    },
+    {
+     "kind": "entry",
+     "ref": "3e5e0f75-64e5-5b39-bae3-9a49cdb7827e",
+     "title": "Moda Sahili, 19:38"
+    }
+   ]
+  },
+  {
+   "match": [
+    "ali"
+   ],
+   "question": "Ali'yle en son ne konuştuk?",
+   "answer": "Bugün öğle yemeğinde Ali'yle buluştun ve Defter'in konum kısmını anlattın. Notuna göre en çok \"burada değildim\" düzeltmesini sevdi.",
+   "sources": [
+    {
+     "kind": "entry",
+     "ref": "c0c4dee5-5012-5e88-bb94-944d842a7bd6",
+     "title": "Yazılı not, 13:05"
+    }
+   ]
+  },
+  {
+   "match": [
+    "koş",
+    "spor"
+   ],
+   "question": "Bu hafta koşuya çıktım mı?",
+   "answer": "Dün sabah 07:40'ta Fenerbahçe Parkı'na kadar koştun, 45 dakika sürdü. Kaydında haftada üç gün hedefini tuttuğunu söylüyorsun. Bugün koşu yok; akşam yarın sabah çıkmak istediğini söyledin.",
+   "sources": [
+    {
+     "kind": "day",
+     "ref": "{D-1}",
+     "title": "Dünün günlüğü"
+    },
+    {
+     "kind": "entry",
+     "ref": "3e5e0f75-64e5-5b39-bae3-9a49cdb7827e",
+     "title": "Moda Sahili, 19:38"
+    }
+   ]
+  }
+ ],
+ "ask_fallback": {
+  "answer": "Demo kipteyim, yalnız örnek günü biliyorum. Gerçek cevaplar sunucudaki İkarus'tan gelir; Ayarlar'dan sunucu adresini girince bağlanırım.",
+  "sources": [
+   {
+    "kind": "day",
+    "ref": "{D0}",
+    "title": "Bugünün günlüğü"
+   }
+  ],
+  "engine": "demo"
+ }
+}
